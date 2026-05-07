@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Question Answerer</title>
+  <link rel="stylesheet" href="popup-styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🤖 AI Question Answerer</h1>
+    </div>
+    
+    <div class="api-key-section">
+      <label for="apiKey">Google Gemini API Key:</label>
+      <div class="input-group">
+        <input type="password" id="apiKey" placeholder="Paste your API key here" autocomplete="off">
+        <button id="toggleKey" class="toggle-btn">👁️</button>
+      </div>
+      <button id="saveKey" class="btn btn-primary">Save Key</button>
+      <p class="hint">Get free key at <a href="https://aistudio.google.com/" target="_blank">aistudio.google.com</a></p>
+    </div>
+
+    <div class="status-section">
+      <p id="status">Status: Ready</p>
+      <p id="requestCount">Requests today: 0/500</p>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn btn-primary">▶️ Start AI Assistant</button>
+      <button id="pauseBtn" class="btn btn-warning" disabled>⏸️ Pause</button>
+      <button id="stopBtn" class="btn btn-danger" disabled>⛔ Stop</button>
+    </div>
+
+    <div class="settings">
+      <h3>Settings</h3>
+      <label>
+        <input type="checkbox" id="autoNext" checked>
+        Auto-click Next Button
+      </label>
+      <label>
+        <input type="checkbox" id="autoSubmit" checked>
+        Auto-submit Answers
+      </label>
+      <label>
+        <input type="checkbox" id="showLog" checked>
+        Show Activity Log
+      </label>
+      <label>
+        Delay before next question (ms):
+        <input type="number" id="delayMs" value="2000" min="500" max="10000" step="500">
+      </label>
+    </div>
+
+    <div id="logContainer" class="log-container">
+      <div class="log-header">
+        <h4>Activity Log</h4>
+        <button id="clearLog" class="clear-btn">Clear</button>
+      </div>
+      <div id="log" class="log"></div>
+    </div>
+
+    <div class="footer">
+      <p>⚠️ Use responsibly. Read website terms of service.</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
